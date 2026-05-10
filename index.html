@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawVibesZ — Book a Zoom Cat Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --violet: #6C5CE7;
+    --violet-dark: #4834D4;
+    --violet-light: #EEE9FF;
+    --sand: #F7F4EE;
+    --warm-white: #FDFCFA;
+    --text: #1a1714;
+    --muted: #6b6560;
+    --border: rgba(0,0,0,0.1);
+    --paypal-yellow: #FFC439;
+    --paypal-text: #003087;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(108,92,231,0.07) 0%, transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(108,92,231,0.05) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 4rem 0 2.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .paw-icon {
+    font-size: 42px;
+    display: block;
+    margin-bottom: 0.75rem;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .brand {
+    font-family: 'Lora', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+
+  .brand span { color: var(--violet); }
+
+  .tagline {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 340px;
+    margin: 0 auto 2rem;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--violet);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 100px;
+    padding: 15px 32px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(108,92,231,0.3);
+  }
+
+  .cta-primary:hover {
+    background: var(--violet-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(108,92,231,0.35);
+  }
+
+  .cta-primary:active { transform: scale(0.98); }
+
+  .cta-arrow { font-size: 1.1rem; transition: transform 0.2s; }
+  .cta-primary:hover .cta-arrow { transform: translateX(3px); }
+
+  /* Card */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    animation: fadeUp 0.6s ease 0.15s both;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  /* How it works */
+  .steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 2rem; }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .step-num {
+    width: 26px;
+    height: 26px;
+    background: var(--violet);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .step-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Session type */
+  .session-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .session-btn {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .session-btn:hover { border-color: rgba(108,92,231,0.4); }
+
+  .session-btn.active {
+    border-color: var(--violet);
+    border-width: 2px;
+    background: var(--violet-light);
+  }
+
+  .session-price {
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: 'Lora', serif;
+    color: var(--text);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .session-btn.active .session-price { color: var(--violet-dark); }
+
+  .session-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* Payment buttons */
+  .pay-section { display: flex; flex-direction: column; gap: 10px; }
+
+  .pay-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.15s, opacity 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .pay-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+  .pay-btn:active { transform: scale(0.98); }
+
+  .pay-stripe {
+    background: var(--violet);
+    color: #fff;
+  }
+
+  .pay-paypal {
+    background: var(--paypal-yellow);
+    color: var(--paypal-text);
+  }
+
+  .pay-or {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    position: relative;
+  }
+
+  .pay-or::before, .pay-or::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 42%;
+    height: 1px;
+    background: var(--border);
+  }
+  .pay-or::before { left: 0; }
+  .pay-or::after { right: 0; }
+
+  /* After paying */
+  .after-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--sand);
+  }
+
+  .after-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+  .after-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  .after-text a { color: var(--violet); text-decoration: none; font-weight: 500; }
+  .after-text a:hover { text-decoration: underline; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 2rem 0 3rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .footer a { color: var(--violet); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 420px) {
+    .brand { font-size: 2rem; }
+    .card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <span class="paw-icon">🐾</span>
+    <h1 class="brand">Paw<span>Vibes</span>Z</h1>
+    <p class="tagline">A few minutes of purring, slow breathing, and digital calm — live on Zoom.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdFivfRGTHhb9qUzGFfM3BJ7FpCQmDIn03qfG1RxgJ9ZX4VcQ/viewform" target="_blank" class="cta-primary">
+      Book a session &nbsp;<span class="cta-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="card">
+    <p class="section-label">How it works</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Pick your cat & time</div>
+          <div class="step-desc">70+ cats across Spain, Europe, the Americas and Asia — unscripted, real feline chaos.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Pay below</div>
+          <div class="step-desc">Solo session 8 € · Group booking 80 €. Stripe or PayPal.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Receive your Zoom link</div>
+          <div class="step-desc">Confirmation and link arrive by email. Show up, breathe, and let the cat do the rest.</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Choose your session</p>
+    <div class="session-toggle">
+      <button class="session-btn active" id="btn-solo" onclick="selectSession('solo')">
+        <span class="session-price">8 €</span>
+        <span class="session-desc">Solo — just you & a cat</span>
+      </button>
+      <button class="session-btn" id="btn-group" onclick="selectSession('group')">
+        <span class="session-price">80 €</span>
+        <span class="session-desc">Group — team or family</span>
+      </button>
+    </div>
+
+    <p class="section-label">Pay to confirm your spot</p>
+    <div class="pay-section">
+      <a id="stripe-btn" href="https://buy.stripe.com/cNi6oGfqL4SHdrg7w40Jq04" target="_blank" class="pay-btn pay-stripe">
+        💳 &nbsp;Pay <span id="stripe-amount">8 €</span> with Card (Stripe)
+      </a>
+      <div class="pay-or">or</div>
+      <a id="paypal-btn" href="https://www.paypal.com/paypalme/okgomeet/8" target="_blank" class="pay-btn pay-paypal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><path d="M7.5 21H3L6 3h8c3.5 0 5.5 1.5 5 4.5C18.5 10.5 16 12 13 12H9L7.5 21Z" fill="#003087"/><path d="M10.5 21H6L8 9h8c3.5 0 5.5 1.5 5 4.5C20.5 16.5 18 18 15 18h-4l-0.5 3Z" fill="#0070E0"/></svg>
+        Pay <span id="paypal-amount">8 €</span> with PayPal
+      </a>
+    </div>
+
+    <div class="after-card">
+      <span class="after-icon">📋</span>
+      <div class="after-text">
+        After paying, <a href="https://docs.google.com/forms/d/e/1FAIpQLSdFivfRGTHhb9qUzGFfM3BJ7FpCQmDIn03qfG1RxgJ9ZX4VcQ/viewform" target="_blank">fill this short form</a> with your name, preferred cat, date, and email. Your Zoom link will arrive by email.<br><br>
+        Questions? Find us on <a href="https://www.instagram.com/pawvibesz/" target="_blank">Instagram @pawvibesz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Founded in Madrid 🇪🇸 · 70+ cats worldwide · <a href="https://www.instagram.com/pawvibesz/" target="_blank">@pawvibesz</a>
+  </div>
+</div>
+
+<script>
+  const sessions = {
+    solo: {
+      stripe: 'https://buy.stripe.com/cNi6oGfqL4SHdrg7w40Jq04',
+      paypal: 'https://www.paypal.com/paypalme/okgomeet/8',
+      amount: '8 €'
+    },
+    group: {
+      stripe: 'https://buy.stripe.com/aFadR892nad186W7w40Jq05',
+      paypal: 'https://www.paypal.com/paypalme/okgomeet/80',
+      amount: '80 €'
+    }
+  };
+
+  function selectSession(type) {
+    document.getElementById('btn-solo').classList.toggle('active', type === 'solo');
+    document.getElementById('btn-group').classList.toggle('active', type === 'group');
+    const s = sessions[type];
+    document.getElementById('stripe-btn').href = s.stripe;
+    document.getElementById('paypal-btn').href = s.paypal;
+    document.getElementById('stripe-amount').textContent = s.amount;
+    document.getElementById('paypal-amount').textContent = s.amount;
+  }
+</script>
+</body>
+</html>
